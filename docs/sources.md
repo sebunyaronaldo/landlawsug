@@ -53,6 +53,9 @@ as stated on page 1 of each PDF. For this project that means:
 | Registration of Titles Act (Chapter 240) | <https://ulii.org/en/akn/ug/act/ord/1922/22/eng@2023-12-31> |
 | Land Acquisition Act (Chapter 235) | <https://ulii.org/en/akn/ug/act/1965/14/eng@2023-12-31> |
 | Mortgage Act (Chapter 239) | <https://ulii.org/en/akn/ug/act/2009/8/eng@2023-12-31> |
+| Condominium Property Act (Chapter 234) | <https://ulii.org/en/akn/ug/act/2001/4/eng@2023-12-31> |
+| Survey Act (Chapter 241) | <https://ulii.org/en/akn/ug/act/ord/1939/12/eng@2023-12-31> |
+| Physical Planning Act, 2010 (Chapter 142) | <https://ulii.org/en/akn/ug/act/2010/8/eng@2023-12-31> |
 
 ## Citation format (for reports)
 

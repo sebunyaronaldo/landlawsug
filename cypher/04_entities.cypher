@@ -2,7 +2,8 @@
 // Institutions, tenure types and legal concepts.
 // Sources: ULII PDFs, version as at 31 December 2023 — Land Act (Chapter 236), Constitution,
 // Registration of Titles Act (Chapter 240, "RTA"), Land Acquisition Act (Chapter 235, "LAA"),
-// Mortgage Act (Chapter 239, "MA").
+// Mortgage Act (Chapter 239, "MA"), Condominium Property Act (Chapter 234, "CPA"), Survey Act (Chapter 241),
+// Physical Planning Act, 2010 (Chapter 142, "PPA").
 // Descriptions and definitions are the team's own plain-language summaries of the cited sections.
 
 // ---------------------------------------------------------------------------
@@ -24,13 +25,13 @@ UNWIND [
   {id: 'communal-land-association', name: 'Communal Land Association', level: 'Community',
    description: 'May be formed by any group of persons for communal ownership and management of land (s.15).'},
   {id: 'registrar-of-titles', name: 'Registrar of Titles', level: 'National',
-   description: 'Appointed under the Registration of Titles Act (s.3) to run the Office of Titles; keeps the Register Book (RTA s.37). Under the Land Act, also registers and supervises communal land associations (s.15). Under the Mortgage Act, registers releases of mortgages and transfers by a mortgagee selling the land, removes time-barred mortgages and may issue a special certificate of title to the mortgagor (MA s.14, s.27, s.36, s.37).'},
+   description: 'Appointed under the Registration of Titles Act (s.3) to run the Office of Titles; keeps the Register Book (RTA s.37). Under the Land Act, also registers and supervises communal land associations (s.15). Under the Mortgage Act, registers releases of mortgages and transfers by a mortgagee selling the land, removes time-barred mortgages and may issue a special certificate of title to the mortgagor (MA s.14, s.27, s.36, s.37). Under the Condominium Property Act, registers condominium plans and issues a certificate of title for each unit (CPA s.2, s.3, s.9).'},
   {id: 'office-of-titles', name: 'Office of Titles', level: 'National',
    description: 'The office in the charge and control of the Registrar of Titles (RTA s.3); its seal is inscribed "Office of Titles, Uganda" (RTA s.5).'},
   {id: 'chief-registrar-high-court', name: 'Chief Registrar of the High Court', level: 'National',
    description: 'Exercises general supervision over district land tribunals (s.83).'},
   {id: 'high-court', name: 'High Court', level: 'National',
-   description: 'Hears appeals from decisions of district land tribunals (s.84).'},
+   description: 'Hears appeals from decisions of district land tribunals (s.84). Also hears appeals from the Surveyors Licensing Board (Survey Act s.16) and from the National Physical Planning Board (PPA s.56).'},
   // --- Land Acquisition Act ---
   {id: 'minister-responsible-for-lands', name: 'Minister responsible for lands', level: 'National',
    description: 'Under the Land Acquisition Act, declares land needed for a public purpose (LAA s.3), may revoke the declaration (LAA s.8) and makes regulations on compensation (LAA s.20). Under the Mortgage Act, makes regulations in consultation with the Bank of Uganda (MA s.40).'},
@@ -41,10 +42,41 @@ UNWIND [
   {id: 'appointed-officer', name: 'Appointed Officer', level: 'National',
    description: 'Appointed by the Minister to arrange the temporary occupation and use of land for a public purpose, for up to three years (LAA s.10).'},
   {id: 'magistrates-court', name: 'Magistrate\'s Court', level: 'District',
-   description: 'Decides compulsory-acquisition disputes referred by the Attorney General for the area where the land is (LAA s.14) and enforces the right to take possession (LAA s.15).'},
+   description: 'Decides compulsory-acquisition disputes referred by the Attorney General for the area where the land is (LAA s.14) and enforces the right to take possession (LAA s.15). Under the Survey Act, a chief magistrate or magistrate grade I decides disputes about compensation for clearing survey lines (Survey Act s.23).'},
   // --- Mortgage Act ---
   {id: 'secretary-to-the-treasury', name: 'Secretary to the Treasury', level: 'National',
-   description: 'Receives mortgage money when the mortgagee cannot be found and holds it in trust in the Consolidated Fund for the person entitled, paying it out on the request of the Registrar of Titles or recorder (MA s.15).'}
+   description: 'Receives mortgage money when the mortgagee cannot be found and holds it in trust in the Consolidated Fund for the person entitled, paying it out on the request of the Registrar of Titles or recorder (MA s.15).'},
+  // --- Survey Act ---
+  {id: 'commissioner-surveys-and-mapping', name: 'Commissioner Surveys and Mapping', level: 'National',
+   description: 'Authorises and controls government surveys, chairs the Surveyors Licensing Board, authorises the surveys a class B licensed surveyor may do and may repair damaged survey marks at the owner\'s cost (Survey Act s.2, s.4, s.9, s.27).'},
+  {id: 'government-surveyor', name: 'Government surveyor', level: 'National',
+   description: 'The Commissioner and his or her officers, who carry out surveys under the Survey Act: they may enter land, require owners to point out boundaries and clear lines, assess compensation for clearing and mark out boundaries (Survey Act s.2, s.19–s.25).'},
+  {id: 'surveyors-licensing-board', name: 'Surveyors Licensing Board', level: 'National',
+   description: 'Chaired by the Commissioner, with at least three members appointed by the Minister; examines and licenses land surveyors, keeps the register and disciplines licensed surveyors (Survey Act s.4, s.6, s.9–s.12).'},
+  // --- Condominium Property Act ---
+  {id: 'condominium-corporation', name: 'Condominium corporation', level: 'Community',
+   description: 'Body corporate formed automatically when a condominium plan is registered, made up of the unit owners; manages and insures the common property, levies contributions and makes rules (CPA s.19, s.20, s.29).'},
+  {id: 'condominium-management-board', name: 'Condominium Management Board', level: 'Community',
+   description: 'Elected by each condominium corporation under its rules; exercises the corporation\'s functions, hears complaints from members, convenes the annual general meeting and appoints the managing agent (CPA s.20, s.25, s.27, s.28).'},
+  {id: 'managing-agent', name: 'Managing agent (condominium)', level: 'Community',
+   description: 'Appointed by the Management Board within twenty-eight days of its election to manage the units, the corporation\'s property and the common property; refers habitual rule-breakers to court and gives owners information on request (CPA s.28, s.31, s.35).'},
+  // --- Physical Planning Act ---
+  {id: 'minister-responsible-for-physical-planning', name: 'Minister responsible for physical planning', level: 'National',
+   description: 'Under the Physical Planning Act, appoints the National Physical Planning Board, declares special planning areas, issues certificates of compliance to local governments, gives policy directives and makes regulations (PPA s.1, s.4, s.26, s.55, s.58, s.68).'},
+  {id: 'national-physical-planning-board', name: 'National Physical Planning Board', level: 'National',
+   description: 'Body corporate and the highest body responsible for physical planning in Uganda, appointed by the Minister; prepares national and regional plans, approves district and urban plans, supervises all physical planning committees and hears appeals from them (PPA s.4, s.6, s.56).'},
+  {id: 'nppb-executive-director', name: 'Executive Director, National Physical Planning Board', level: 'National',
+   description: 'Heads the Board\'s Secretariat and runs its day-to-day operations; appointed by and answerable to the Board (PPA s.8, s.9).'},
+  {id: 'district-physical-planning-committee', name: 'District physical planning committee', level: 'District',
+   description: 'Established by each district council and chaired by the chief administrative officer; prepares the district physical development plan, approves certain development applications, supervises lower committees and hears appeals from them (PPA s.10, s.11, s.56).'},
+  {id: 'urban-physical-planning-committee', name: 'Urban physical planning committee', level: 'District',
+   description: 'Established by each urban authority (city, municipal, division or town council) and chaired by the town clerk; prepares urban plans, decides certain development applications and hears appeals against the urban physical planner (PPA s.12, s.13).'},
+  {id: 'subcounty-physical-planning-committee', name: 'Subcounty physical planning committee', level: 'SubCounty',
+   description: 'Established by each subcounty council and chaired by the subcounty chief; prepares subcounty plans, controls land use, development, subdivision and consolidation, and serves enforcement notices (PPA s.14, s.15, s.34, s.52).'},
+  {id: 'district-physical-planner', name: 'District physical planner', level: 'District',
+   description: 'Officer responsible for physical planning in a district and secretary to the district physical planning committee; may authorise entry onto land (PPA s.1, s.10, s.63).'},
+  {id: 'urban-physical-planner', name: 'Urban physical planner', level: 'District',
+   description: 'Officer responsible for physical planning in an urban authority and secretary to the urban physical planning committee (PPA s.1, s.12).'}
 ] AS row
 MERGE (i:Institution {id: row.id})
 SET i.name = row.name, i.level = row.level, i.description = row.description;
@@ -131,7 +163,46 @@ UNWIND [
   {id: 'power-of-sale', name: 'Power of sale',
    definition: 'The mortgagee\'s power to sell the mortgaged land after an unremedied default and a notice to sell of twenty-one working days (MA s.25), usually by public auction, taking reasonable steps to get the best price (MA s.26, s.27). The buyer gets good title unless aware of fraud (MA s.28); the proceeds are paid out in a fixed order (MA s.30).'},
   {id: 'relief-for-mortgagor', name: 'Relief for mortgagor',
-   definition: 'A court application by the mortgagor, a spouse or the trustee in bankruptcy to stop or limit a mortgagee\'s remedy, made at any time after a notice is served (MA s.32). The court may also review, change or void a mortgage obtained by fraud or containing unlawful terms (MA s.33–s.35).'}
+   definition: 'A court application by the mortgagor, a spouse or the trustee in bankruptcy to stop or limit a mortgagee\'s remedy, made at any time after a notice is served (MA s.32). The court may also review, change or void a mortgage obtained by fraud or containing unlawful terms (MA s.33–s.35).'},
+  // --- Survey Act ---
+  {id: 'licensed-surveyor', name: 'Licensed surveyor',
+   definition: 'A land surveyor licensed by the Surveyors Licensing Board. A class A licence allows surveys anywhere in Uganda; a class B licence allows only the surveys the Commissioner authorises in writing. Practising without a licence is an offence (Survey Act s.9, s.10, s.18).'},
+  {id: 'government-survey', name: 'Government survey',
+   definition: 'A trigonometrical, topographical or other survey authorised by the Commissioner, or a special survey ordered by the Minister. General surveys are announced in the Gazette, and government surveyors may enter land and require owners to point out boundaries and clear lines (Survey Act s.2, s.3, s.19–s.22).'},
+  {id: 'boundary-demarcation', name: 'Boundary demarcation',
+   definition: 'A government surveyor determines and marks out the boundaries of land after inquiry; this does not stop anyone disputing the boundary by other legal means (Survey Act s.25).'},
+  {id: 'survey-and-boundary-marks', name: 'Survey and boundary marks',
+   definition: 'Owners must keep survey and boundary marks on their land in good repair and report any damage; the Commissioner may repair them at the owner\'s cost, and chiefs must prevent their destruction (Survey Act s.26–s.28).'},
+  // --- Condominium Property Act ---
+  {id: 'condominium', name: 'Condominium',
+   definition: 'Separate ownership of individual units in a multi-unit building, with the rest of the property owned in common by the unit owners (CPA s.1).'},
+  {id: 'condominium-plan', name: 'Condominium plan',
+   definition: 'A plan registered with the Registrar that divides a building into units. It must meet set requirements and carry certificates from a registered surveyor and the local authority, and may be developed in phases (CPA s.2, s.9, s.10).'},
+  {id: 'condominium-unit', name: 'Unit (condominium)',
+   definition: 'A space in a building described in a condominium plan by its floors, walls and ceilings. Each unit gets its own certificate of title, treated as issued under the Registration of Titles Act, and can be sold, leased or mortgaged like other registered land (CPA s.1, s.3, s.4).'},
+  {id: 'common-property', name: 'Common property',
+   definition: 'The part of a condominium not belonging to any unit, including the land, structure and services. Unit owners hold it as tenants in common in proportion to their unit factors, and it can be transferred or leased only by unanimous resolution of the corporation (CPA s.1, s.6, s.21).'},
+  {id: 'unit-factor', name: 'Unit factor',
+   definition: 'The figure for each unit that sets the owner\'s share of the common property, contribution to common expenses and voting rights (CPA s.1, s.6, s.23).'},
+  {id: 'tenancy-in-common', name: 'Tenancy in common',
+   definition: 'Holding of land by two or more persons in distinct, severable shares (CPA s.1). Unit owners hold the common property this way, and the whole parcel this way if condominium status ends (CPA s.6, s.48).'},
+  {id: 'condominium-easements', name: 'Condominium easements',
+   definition: 'Rights of support, shelter and passage of services implied for and against every unit and the common property once a condominium plan is registered, without being entered on the register (CPA s.14–s.17).'},
+  {id: 'sale-of-units-by-developer', name: 'Sale of units by developer',
+   definition: 'A developer must give a buyer set documents before selling a unit. The buyer may cancel within ten days unless the documents were given at least ten days before signing, and the purchase money is held in trust until the works are substantially complete (CPA s.40, s.41).'},
+  {id: 'termination-of-condominium-status', name: 'Termination of condominium status',
+   definition: 'Ending condominium status by unanimous resolution or a court declaration. The Registrar notes it on the plan, and the owners then hold the parcel as tenants in common in proportion to their unit factors (CPA s.47, s.48).'},
+  // --- Physical Planning Act ---
+  {id: 'physical-development-plan', name: 'Physical development plan',
+   definition: 'A plan for the use and development of land. The whole of Uganda is a planning area (PPA s.3). Plans run from national and regional down to district, urban, subcounty and detailed plans, and each must conform to the plan of the higher body (PPA s.20). Once approved and published, development must conform to it (PPA s.24).'},
+  {id: 'development-permission', name: 'Development permission',
+   definition: 'Permission from a physical planning committee needed before any development: building works, a material change in the use or density of land or buildings, or subdivision (PPA s.1, s.35). Developing without it is an offence and related dealings are void (PPA s.35).'},
+  {id: 'subdivision-and-consolidation', name: 'Subdivision and consolidation of land',
+   definition: 'Land in a subcounty may be subdivided or consolidated only in line with the approved subcounty plan, using a plan by a qualified physical planner approved by the committee (PPA s.38). Subdivision, consolidation, renewal or extension of a lease also needs physical planning approval (PPA s.59).'},
+  {id: 'enforcement-notice', name: 'Enforcement notice',
+   definition: 'Notice served by a subcounty physical planning committee on an owner, occupier or developer who develops without permission or breaks its conditions. Development must stop; if the notice is ignored the local government may do the work and recover the cost. It can be appealed to the next higher committee (PPA s.52, s.53).'},
+  {id: 'special-planning-area', name: 'Special planning area',
+   definition: 'An area with unique development potential or problems, declared by the Minister on the Board\'s recommendation; development there may be suspended for up to two years until its plan is approved (PPA s.1, s.26).'}
 ] AS row
 MERGE (c:LegalConcept {id: row.id})
 SET c.name = row.name, c.definition = row.definition;

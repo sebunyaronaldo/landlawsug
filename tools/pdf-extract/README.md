@@ -71,3 +71,8 @@ comment in the Cypher. Before using the rows, compare the part and section count
 Re-checked on 9 November 2026: the output matches all 300 section titles in
 `cypher/03_structure.cypher` exactly (Land Act 92, Registration of Titles Act 187,
 Land Acquisition Act 21).
+
+10 November 2026: section numbers on a contents page may also be printed without a dot
+("1 Interpretation") or with a space before it ("2 . Division of building into units"), as in the
+Condominium Property Act; `toc.mjs` now reads both as sections. Checked against the Mortgage Act (42),
+Condominium Property Act (56), Survey Act (36) and Physical Planning Act (68): all titles match.

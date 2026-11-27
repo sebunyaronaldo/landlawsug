@@ -574,3 +574,270 @@ SET s:Section,
     s.title  = row.title
 MERGE (p)-[r:HAS_PROVISION]->(s)
 SET r.order = row.n;
+
+// ===========================================================================
+// CONDOMINIUM PROPERTY ACT (Chapter 234) — ULII version as at 31 December 2023
+// Titles exactly as printed in the table of contents. The contents page prints
+// ss.1, 2, 30 and 40 as "1 Interpretation", "2 . Division ..." etc.; toc.mjs reads them as sections.
+// ===========================================================================
+
+// --- Parts -----------------------------------------------------------------
+MATCH (l:Legislation {id: 'condominium-property-act'})
+UNWIND [
+  {num: 'I',   order: 1, title: 'Interpretation'},
+  {num: 'II',  order: 2, title: 'Division of building into units and registration of condominium properties'},
+  {num: 'III', order: 3, title: 'Easements'},
+  {num: 'IV',  order: 4, title: 'Management and use of condominium property'},
+  {num: 'V',   order: 5, title: 'Dealings relating to units'},
+  {num: 'VI',  order: 6, title: 'Miscellaneous'}
+] AS row
+MERGE (p:Part {id: 'condominium-property-act/part-' + toLower(row.num)})
+SET p.number = row.num, p.title = row.title
+MERGE (l)-[r:HAS_PART]->(p)
+SET r.order = row.order;
+
+// --- Sections --------------------------------------------------------------
+UNWIND [
+  // Part I – Interpretation
+  {n: 1,   part: 'I',     title: 'Interpretation'},
+
+  // Part II – Division of building into units and registration of condominium properties
+  {n: 2,   part: 'II',    title: 'Division of building into units'},
+  {n: 3,   part: 'II',    title: 'Register of condominium property, etc.'},
+  {n: 4,   part: 'II',    title: 'Application of Registration of Titles Act'},
+  {n: 5,   part: 'II',    title: 'Entering of interests on register of units, etc.'},
+  {n: 6,   part: 'II',    title: 'Common property'},
+  {n: 7,   part: 'II',    title: 'Subdivision of units, etc.'},
+  {n: 8,   part: 'II',    title: 'Change of use of unit'},
+  {n: 9,   part: 'II',    title: 'Condominium plan to conform to certain requirements'},
+  {n: 10,  part: 'II',    title: 'Condominium plan to be accompanied by certificates'},
+  {n: 11,  part: 'II',    title: 'Boundaries of units'},
+  {n: 12,  part: 'II',    title: 'Conversion of premises to units'},
+  {n: 13,  part: 'II',    title: 'Copies of condominium plan for assessing rates, etc.'},
+
+  // Part III – Easements
+  {n: 14,  part: 'III',   title: 'Incidental rights of owners of common property, etc.'},
+  {n: 15,  part: 'III',   title: 'Easements in favour of unit owner'},
+  {n: 16,  part: 'III',   title: 'Easements against unit owner'},
+  {n: 17,  part: 'III',   title: 'Implied easements, ancillary rights and obligations'},
+  {n: 18,  part: 'III',   title: 'Liability of unit owner'},
+
+  // Part IV – Management and use of condominium property
+  {n: 19,  part: 'IV',    title: 'Establishment of corporation'},
+  {n: 20,  part: 'IV',    title: 'Functions of corporation'},
+  {n: 21,  part: 'IV',    title: 'Dealings affecting common property'},
+  {n: 22,  part: 'IV',    title: 'Registration of transfers of common property'},
+  {n: 23,  part: 'IV',    title: 'Voting rights'},
+  {n: 24,  part: 'IV',    title: 'Voting where owner is incapable'},
+  {n: 25,  part: 'IV',    title: 'Management Board'},
+  {n: 26,  part: 'IV',    title: 'Convening of meetings of corporation'},
+  {n: 27,  part: 'IV',    title: 'Annual general meeting'},
+  {n: 28,  part: 'IV',    title: 'Managing agent'},
+  {n: 29,  part: 'IV',    title: 'Rules of corporation'},
+  {n: 30,  part: 'IV',    title: 'Penalties under rules'},
+  {n: 31,  part: 'IV',    title: 'Habitual offenders'},
+  {n: 32,  part: 'IV',    title: 'Administrative expenses'},
+  {n: 33,  part: 'IV',    title: 'Interest on outstanding account'},
+  {n: 34,  part: 'IV',    title: 'Investment'},
+  {n: 35,  part: 'IV',    title: 'Information'},
+  {n: 36,  part: 'IV',    title: 'Documents required'},
+  {n: 37,  part: 'IV',    title: 'Exclusive use of areas'},
+  {n: 38,  part: 'IV',    title: 'Covenants benefiting parcel'},
+  {n: 39,  part: 'IV',    title: 'Procedure for granting restrictive covenants'},
+
+  // Part V – Dealings relating to units
+  {n: 40,  part: 'V',     title: 'Sale of units'},
+  {n: 41,  part: 'V',     title: 'Developer to hold money in trust'},
+  {n: 42,  part: 'V',     title: 'Termination of developer\'s management agreement'},
+  {n: 43,  part: 'V',     title: 'Renting of units'},
+
+  // Part VI – Miscellaneous
+  {n: 44,  part: 'VI',    title: 'Maintenance of facilities shared by several corporations'},
+  {n: 45,  part: 'VI',    title: 'Liability in tort'},
+  {n: 46,  part: 'VI',    title: 'Damage to condominium property, etc.'},
+  {n: 47,  part: 'VI',    title: 'Termination of condominium status of property'},
+  {n: 48,  part: 'VI',    title: 'Effect of termination, sale, transfer, etc. of condominium property'},
+  {n: 49,  part: 'VI',    title: 'Dissolution of corporation'},
+  {n: 50,  part: 'VI',    title: 'Rating'},
+  {n: 51,  part: 'VI',    title: 'Service of documents'},
+  {n: 52,  part: 'VI',    title: 'Change of address for service'},
+  {n: 53,  part: 'VI',    title: 'Offences and penalties'},
+  {n: 54,  part: 'VI',    title: 'Waiver and release'},
+  {n: 55,  part: 'VI',    title: 'Regulations'},
+  {n: 56,  part: 'VI',    title: 'Power to amend Schedules'}
+] AS row
+MATCH (p:Part {id: 'condominium-property-act/part-' + toLower(row.part)})
+MERGE (s:Provision {id: 'condominium-property-act/s' + row.n})
+SET s:Section,
+    s.number = toString(row.n),
+    s.title  = row.title
+MERGE (p)-[r:HAS_PROVISION]->(s)
+SET r.order = row.n;
+
+// ===========================================================================
+// SURVEY ACT (Chapter 241) — ULII version as at 31 December 2023
+// Titles exactly as printed in the table of contents.
+// The Act has no parts, so sections attach directly to the Legislation (see data-model.md).
+// ===========================================================================
+MATCH (l:Legislation {id: 'survey-act'})
+UNWIND [
+  {n: 1,   title: 'Interpretation'},
+  {n: 2,   title: 'Power of Commissioner to order, control and carry out surveys'},
+  {n: 3,   title: 'Power of Minister to order special survey'},
+  {n: 4,   title: 'Establishment and membership of Surveyors Licensing Board'},
+  {n: 5,   title: 'Meetings of Board'},
+  {n: 6,   title: 'Duties of Board'},
+  {n: 7,   title: 'Employment of staff'},
+  {n: 8,   title: 'Acts done in good faith by Board and members'},
+  {n: 9,   title: 'Licences which Board may grant'},
+  {n: 10,  title: 'To whom licences may be granted'},
+  {n: 11,  title: 'Board to keep register'},
+  {n: 12,  title: 'Disciplinary inquiry by Board'},
+  {n: 13,  title: 'Witnesses at inquiry'},
+  {n: 14,  title: 'Offences by witnesses'},
+  {n: 15,  title: 'Recording of proceedings before Board, service of its orders and surrendering of licences'},
+  {n: 16,  title: 'Appeal to High Court'},
+  {n: 17,  title: 'Power to apply to Board for restoration of licence'},
+  {n: 18,  title: 'Offences and penalties'},
+  {n: 19,  title: 'Power to enter on land'},
+  {n: 20,  title: 'Publication of notice'},
+  {n: 21,  title: 'Power to issue notice to procure attendance'},
+  {n: 22,  title: 'Clearing of lines'},
+  {n: 23,  title: 'Compensation for injury done by clearance'},
+  {n: 24,  title: 'Power to summon person to give information'},
+  {n: 25,  title: 'Government surveyor to mark out boundaries'},
+  {n: 26,  title: 'Duty to preserve survey and boundary marks'},
+  {n: 27,  title: 'Power to re-erect and repair survey and boundary marks'},
+  {n: 28,  title: 'Duties of chiefs'},
+  {n: 29,  title: 'Power to perform order under Act at expense of person disobeying'},
+  {n: 30,  title: 'Penalty for non-compliance with orders or notices'},
+  {n: 31,  title: 'Penalty for obstructing survey'},
+  {n: 32,  title: 'Recovery of expenses and fees'},
+  {n: 33,  title: 'Service and publication of notices, etc.'},
+  {n: 34,  title: 'Survey camps'},
+  {n: 35,  title: 'Rules'},
+  {n: 36,  title: 'Power to amend Schedule'}
+] AS row
+MERGE (s:Provision {id: 'survey-act/s' + row.n})
+SET s:Section,
+    s.number = toString(row.n),
+    s.title  = row.title
+MERGE (l)-[r:HAS_PROVISION]->(s)
+SET r.order = row.n;
+
+// ===========================================================================
+// PHYSICAL PLANNING ACT, 2010 (Chapter 142) — ULII version as at 31 December 2023
+// Titles exactly as printed in the table of contents; sub = subheading within the Part.
+// ===========================================================================
+
+// --- Parts -----------------------------------------------------------------
+MATCH (l:Legislation {id: 'physical-planning-act'})
+UNWIND [
+  {num: 'I',    order: 1, title: 'Preliminary'},
+  {num: 'II',   order: 2, title: 'National Physical Planning Board'},
+  {num: 'III',  order: 3, title: 'District, urban and subcounty physical planning committees'},
+  {num: 'IV',   order: 4, title: 'Physical development plans'},
+  {num: 'V',    order: 5, title: 'Control of development'},
+  {num: 'VI',   order: 6, title: 'Financial and other matters'},
+  {num: 'VII',  order: 7, title: 'General'},
+  {num: 'VIII', order: 8, title: 'Miscellaneous'}
+] AS row
+MERGE (p:Part {id: 'physical-planning-act/part-' + toLower(row.num)})
+SET p.number = row.num, p.title = row.title
+MERGE (l)-[r:HAS_PART]->(p)
+SET r.order = row.order;
+
+// --- Sections --------------------------------------------------------------
+UNWIND [
+  // Part I – Preliminary
+  {n: 1,   part: 'I',     sub: null, title: 'Interpretation'},
+  {n: 2,   part: 'I',     sub: null, title: 'Right to clean and healthy environment'},
+  {n: 3,   part: 'I',     sub: null, title: 'Declaration of planning area'},
+
+  // Part II – National Physical Planning Board
+  {n: 4,   part: 'II',    sub: null, title: 'Establishment of National Physical Planning Board'},
+  {n: 5,   part: 'II',    sub: null, title: 'Tenure of office of members of Board'},
+  {n: 6,   part: 'II',    sub: null, title: 'Functions of Board'},
+  {n: 7,   part: 'II',    sub: null, title: 'Powers of Board'},
+  {n: 8,   part: 'II',    sub: 'Secretariat and Staff of Board', title: 'Secretariat of Board'},
+  {n: 9,   part: 'II',    sub: 'Secretariat and Staff of Board', title: 'Functions of Executive Director'},
+
+  // Part III – District, urban and subcounty physical planning committees
+  {n: 10,  part: 'III',   sub: 'District physical planning committee', title: 'Establishment of district physical planning committee'},
+  {n: 11,  part: 'III',   sub: 'District physical planning committee', title: 'Functions of district physical planning committee'},
+  {n: 12,  part: 'III',   sub: 'Urban physical planning committees', title: 'Establishment of urban physical planning committees'},
+  {n: 13,  part: 'III',   sub: 'Urban physical planning committees', title: 'Functions of urban physical planning committee'},
+  {n: 14,  part: 'III',   sub: 'Subcounty physical planning committee', title: 'Establishment of subcounty physical planning committees'},
+  {n: 15,  part: 'III',   sub: 'Subcounty physical planning committee', title: 'Functions of subcounty physical planning committee'},
+  {n: 16,  part: 'III',   sub: 'General', title: 'Co-opting members to district, urban or subcounty physical planning committee'},
+  {n: 17,  part: 'III',   sub: 'General', title: 'Proceedings of physical planning committees'},
+  {n: 18,  part: 'III',   sub: 'General', title: 'Record of proceedings of committees'},
+  {n: 19,  part: 'III',   sub: 'General', title: 'Experts and consultants'},
+
+  // Part IV – Physical development plans
+  {n: 20,  part: 'IV',    sub: null, title: 'Physical development plans'},
+  {n: 21,  part: 'IV',    sub: 'National and regional physical development plans', title: 'National and regional physical development plans'},
+  {n: 22,  part: 'IV',    sub: 'National and regional physical development plans', title: 'Public display of physical development plans'},
+  {n: 23,  part: 'IV',    sub: 'National and regional physical development plans', title: 'Approval of national and regional physical development plans'},
+  {n: 24,  part: 'IV',    sub: 'National and regional physical development plans', title: 'Publication of approved national and regional physical development plans'},
+  {n: 25,  part: 'IV',    sub: 'National and regional physical development plans', title: 'Amendment of approved national and regional physical development plans'},
+  {n: 26,  part: 'IV',    sub: 'National and regional physical development plans', title: 'Special planning areas'},
+  {n: 27,  part: 'IV',    sub: 'District, urban and subcounty physical development plans', title: 'District, urban and subcounty physical development plans'},
+  {n: 28,  part: 'IV',    sub: 'District, urban and subcounty physical development plans', title: 'Contents of district, urban and subcounty physical development plans'},
+  {n: 29,  part: 'IV',    sub: 'District, urban and subcounty physical development plans', title: 'Public display of district, urban and subcounty physical development plans'},
+  {n: 30,  part: 'IV',    sub: 'District, urban and subcounty physical development plans', title: 'Approval of district, urban and subcounty physical development plans'},
+  {n: 31,  part: 'IV',    sub: 'District, urban and subcounty physical development plans', title: 'Publication of approved district, urban and subcounty physical development plans'},
+  {n: 32,  part: 'IV',    sub: 'District, urban and subcounty physical development plans', title: 'Modification of district, urban and subcounty physical development plans'},
+  {n: 33,  part: 'IV',    sub: 'District, urban and subcounty physical development plans', title: 'Private physical development plans'},
+
+  // Part V – Control of development
+  {n: 34,  part: 'V',     sub: 'Development permission', title: 'Powers of subcounty physical planning committee'},
+  {n: 35,  part: 'V',     sub: 'Development permission', title: 'Development permission'},
+  {n: 36,  part: 'V',     sub: 'Development permission', title: 'Application for development permission'},
+  {n: 37,  part: 'V',     sub: 'Development permission', title: 'Non-conformity of land for development'},
+  {n: 38,  part: 'V',     sub: 'Development permission', title: 'Subdivision or consolidation of land'},
+  {n: 39,  part: 'V',     sub: 'Development permission', title: 'Environmental impact assessment'},
+  {n: 40,  part: 'V',     sub: 'Development permission', title: 'Approval or refusal of development permission'},
+  {n: 41,  part: 'V',     sub: 'Development permission', title: 'Deferment of application for development permission'},
+  {n: 42,  part: 'V',     sub: 'Development permission', title: 'Application for development permission in areas without approved physical development plans'},
+
+  // Part VI – Financial and other matters
+  {n: 43,  part: 'VI',    sub: null, title: 'Funds of Board'},
+  {n: 44,  part: 'VI',    sub: null, title: 'Power to open and operate bank accounts'},
+  {n: 45,  part: 'VI',    sub: null, title: 'Estimates'},
+  {n: 46,  part: 'VI',    sub: null, title: 'Financial year'},
+  {n: 47,  part: 'VI',    sub: null, title: 'Accounts'},
+  {n: 48,  part: 'VI',    sub: null, title: 'Audit'},
+  {n: 49,  part: 'VI',    sub: null, title: 'Annual report'},
+
+  // Part VII – General
+  {n: 50,  part: 'VII',   sub: null, title: 'Finances of physical planning committees'},
+  {n: 51,  part: 'VII',   sub: null, title: 'Registration of documents'},
+  {n: 52,  part: 'VII',   sub: null, title: 'Enforcement notice'},
+  {n: 53,  part: 'VII',   sub: null, title: 'Supplementary provisions relating to enforcement'},
+  {n: 54,  part: 'VII',   sub: null, title: 'Rewards for implementing physical development plan'},
+  {n: 55,  part: 'VII',   sub: null, title: 'Certificate of compliance with physical development plan'},
+
+  // Part VIII – Miscellaneous
+  {n: 56,  part: 'VIII',  sub: null, title: 'Appeals'},
+  {n: 57,  part: 'VIII',  sub: null, title: 'Exemption from liability for acts done in good faith'},
+  {n: 58,  part: 'VIII',  sub: null, title: 'General powers of Minister'},
+  {n: 59,  part: 'VIII',  sub: null, title: 'Disposal of land, extension of lease, etc.'},
+  {n: 60,  part: 'VIII',  sub: null, title: 'Access to records'},
+  {n: 61,  part: 'VIII',  sub: null, title: 'Secrecy'},
+  {n: 62,  part: 'VIII',  sub: null, title: 'Service of notice'},
+  {n: 63,  part: 'VIII',  sub: null, title: 'Power of entry'},
+  {n: 64,  part: 'VIII',  sub: null, title: 'Preservation of buildings of special architectural value or historic interest'},
+  {n: 65,  part: 'VIII',  sub: null, title: 'Offences'},
+  {n: 66,  part: 'VIII',  sub: null, title: 'Publication of notices'},
+  {n: 67,  part: 'VIII',  sub: null, title: 'Power to amend Schedules'},
+  {n: 68,  part: 'VIII',  sub: null, title: 'Regulations'}
+] AS row
+MATCH (p:Part {id: 'physical-planning-act/part-' + toLower(row.part)})
+MERGE (s:Provision {id: 'physical-planning-act/s' + row.n})
+SET s:Section,
+    s.number     = toString(row.n),
+    s.title      = row.title,
+    s.subheading = row.sub
+MERGE (p)-[r:HAS_PROVISION]->(s)
+SET r.order = row.n;

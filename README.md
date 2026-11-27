@@ -35,9 +35,9 @@ The four laws most directly about land ownership and rights:
 | Legislation | Status |
 |---|---|
 | Mortgage Act (Chapter 239) | ✅ |
-| Physical Planning Act | ❌ |
-| Condominium Property Act | ❌ |
-| Survey Act | ❌ |
+| Physical Planning Act, 2010 (Chapter 142) | ✅ |
+| Condominium Property Act (Chapter 234) | ✅ |
+| Survey Act (Chapter 241) | ✅ |
 | Uganda Land Commission Act | ❌ |
 
 Titles and chapter numbers will be confirmed from ULII when each law is added.
@@ -52,12 +52,12 @@ Granularity: **Legislation → Part → Provision (section / article)**. See [do
 
 | Nodes | Count | | Relationships | Count |
 |---|---|---|---|---|
-| Legislation | 9 (5 laws loaded in full + 4 amending Acts) | | HAS_PART / HAS_PROVISION | 33 / 352 |
-| Part | 33 | | REFERENCES | 80 |
-| Provision (sections + articles) | 352 | | EMPOWERS | 39 |
-| Institution | 17 | | DEFINES | 46 |
-| LegalConcept | 30 | | RECOGNISES / ESTABLISHES | 24 / 13 |
-| TenureType | 4 | | AMENDS / ACCOUNTABLE_TO / APPEALS_TO | 7 / 4 / 3 |
+| Legislation | 13 (8 laws loaded in full + 5 amending Acts) | | HAS_PART / HAS_PROVISION | 47 / 512 |
+| Part | 47 | | REFERENCES | 147 |
+| Provision (sections + articles) | 512 | | EMPOWERS | 91 |
+| Institution | 31 | | DEFINES | 93 |
+| LegalConcept | 48 | | RECOGNISES / ESTABLISHES | 31 / 23 |
+| TenureType | 4 | | AMENDS / ACCOUNTABLE_TO / APPEALS_TO | 9 / 12 / 10 |
 
 ## Quick start
 

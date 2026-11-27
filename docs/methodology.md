@@ -122,7 +122,21 @@ Each relationship is recorded with a comment quoting or citing the words in the 
 - Mortgage Act: "court" (s.1) means any court from a grade I magistrates court upwards, including a
   land tribunal, so the court's powers (s.32–s.35, relief and review) are not linked to a single
   `Institution`; they are captured by the `relief-for-mortgagor` concept. A receiver is appointed
-  privately by the mortgagee, so it is a `LegalConcept`, not an `Institution`.
+  privately by the mortgagee, so it is a `LegalConcept`, not an `Institution`. The Condominium
+  Property Act's "court" is treated the same way.
+- A Minister is linked only when the Act says which Minister. The Survey Act does not define
+  "Minister", and the Condominium Property Act's Minister is whoever the President assigns, so
+  their Ministers' powers are not linked. The Physical Planning Act's "Minister responsible for
+  physical planning" is a separate node from the "Minister responsible for lands".
+- `level` has no value for urban authorities, so the urban physical planning committee and urban
+  physical planner use `District`. Condominium bodies (corporation, Management Board, managing
+  agent) use `Community`.
+- Physical Planning Act: the Board is `ACCOUNTABLE_TO` the Minister because it reports to the
+  Minister and needs the Minister's approval for its estimates (s.45, s.49). The condominium
+  managing agent is `ACCOUNTABLE_TO` the Management Board because complaints about the agent go
+  to the Board (CPA s.35(3)).
+- The Physical Planning Act PDF notes outstanding amendments (Act 29 of 2024). They are after
+  31 December 2023, so they are not included.
 
 ### 4.5 Writing the Cypher
 
@@ -139,9 +153,9 @@ Every law was checked after loading:
 
 | Check | How | Result |
 |---|---|---|
-| Section count per part = the PDF table of contents | Query 1 below | Land Act 92, RTA 187, LAA 21, Mortgage Act 42 — all match |
-| Titles match the PDF | `toc.mjs` output compared with `03_structure.cypher` | All 342 section titles identical |
-| No duplicates after loading twice | Load twice, compare totals | 445 nodes / 601 relationships both times |
+| Section count per part = the PDF table of contents | Query 1 below | Land Act 92, RTA 187, LAA 21, Mortgage Act 42, Condominium Property Act 56, Survey Act 36, Physical Planning Act 68 — all match |
+| Titles match the PDF | `toc.mjs` output compared with `03_structure.cypher` | All 502 section titles identical |
+| No duplicates after loading twice | Load twice, compare totals | 655 nodes / 975 relationships both times |
 | No duplicate ids | Query 2 below | 0 |
 | Facts on `Legislation` nodes | Compared by hand with page 1 of each PDF | ✅ |
 | Change history | Every change went through a pull request on GitHub | ✅ |

@@ -418,3 +418,272 @@ UNWIND [
 ] AS row
 MATCH (a:Provision {id: row.from}), (b:Legislation {id: row.to})
 MERGE (a)-[:REFERENCES]->(b);
+
+// ===========================================================================
+// SURVEY ACT (Chapter 241)
+// "Minister" is not defined in this Act, so the Minister's powers (s.3, s.4, s.35) are not linked
+// to a Minister node; see methodology.md §4.4.
+// ===========================================================================
+
+// --- ESTABLISHES -----------------------------------------------------------
+UNWIND [
+  {s: 'survey-act/s4', i: 'surveyors-licensing-board'},  // "There is established a board to be known as the Surveyors Licensing Board"
+  {s: 'survey-act/s2', i: 'government-surveyor'}         // "The Commissioner and his or her officers, hereafter referred to as 'Government surveyors'"
+] AS row
+MATCH (s:Provision {id: row.s}), (i:Institution {id: row.i})
+MERGE (s)-[:ESTABLISHES]->(i);
+
+// --- EMPOWERS --------------------------------------------------------------
+UNWIND [
+  {s: 'survey-act/s2',  i: 'commissioner-surveys-and-mapping', power: 'Authorise and control surveys; publish notice of general surveys in the Gazette'},
+  {s: 'survey-act/s9',  i: 'commissioner-surveys-and-mapping', power: 'Authorise in writing the surveys a class B licensed surveyor may do'},       // 9(4)
+  {s: 'survey-act/s27', i: 'commissioner-surveys-and-mapping', power: 'Re-erect or repair survey and boundary marks and recover the cost from the owner'},
+  {s: 'survey-act/s32', i: 'commissioner-surveys-and-mapping', power: 'Recover survey expenses and fees, which are a first charge on the land'},
+  {s: 'survey-act/s6',  i: 'surveyors-licensing-board',        power: 'Examine applicants, issue licences, keep the register and discipline licensed surveyors'},
+  {s: 'survey-act/s9',  i: 'surveyors-licensing-board',        power: 'Grant class A and class B surveyor licences'},
+  {s: 'survey-act/s11', i: 'surveyors-licensing-board',        power: 'Keep a register of licensed surveyors and publish it yearly in the Gazette'},
+  {s: 'survey-act/s12', i: 'surveyors-licensing-board',        power: 'Hold disciplinary inquiries; reprimand, suspend or cancel licences'},
+  {s: 'survey-act/s17', i: 'surveyors-licensing-board',        power: 'Restore suspended or cancelled licences'},
+  {s: 'survey-act/s19', i: 'government-surveyor',              power: 'Enter any land to carry out an authorised survey'},
+  {s: 'survey-act/s21', i: 'government-surveyor',              power: 'Require owners and occupiers to attend and point out boundaries'},
+  {s: 'survey-act/s22', i: 'government-surveyor',              power: 'Require owners or occupiers to clear boundary lines'},
+  {s: 'survey-act/s23', i: 'government-surveyor',              power: 'Assess and pay compensation for damage caused by clearing lines'},
+  {s: 'survey-act/s24', i: 'government-surveyor',              power: 'Summon persons to give information about boundaries'},
+  {s: 'survey-act/s25', i: 'government-surveyor',              power: 'Determine and mark out land boundaries'},
+  {s: 'survey-act/s23', i: 'magistrates-court',                power: 'Decide disputes about compensation for clearing survey lines'},    // 23(2) "chief magistrate or a magistrate grade I"
+  {s: 'survey-act/s16', i: 'high-court',                       power: 'Hear appeals against reprimand, suspension or cancellation of a surveyor licence; its decision is final'}
+] AS row
+MATCH (s:Provision {id: row.s}), (i:Institution {id: row.i})
+MERGE (s)-[r:EMPOWERS]->(i)
+SET r.power = row.power;
+
+// --- APPEALS_TO — s.16 appeal to the High Court within thirty days ----------
+MATCH (a:Institution {id: 'surveyors-licensing-board'}), (b:Institution {id: 'high-court'})
+MERGE (a)-[r:APPEALS_TO]->(b)
+SET r.source = 'survey-act/s16';
+
+// --- DEFINES ---------------------------------------------------------------
+UNWIND [
+  {s: 'survey-act/s9',  c: 'licensed-surveyor'},
+  {s: 'survey-act/s10', c: 'licensed-surveyor'},
+  {s: 'survey-act/s18', c: 'licensed-surveyor'},
+  {s: 'survey-act/s2',  c: 'government-survey'},
+  {s: 'survey-act/s3',  c: 'government-survey'},
+  {s: 'survey-act/s19', c: 'government-survey'},
+  {s: 'survey-act/s25', c: 'boundary-demarcation'},
+  {s: 'survey-act/s26', c: 'survey-and-boundary-marks'},
+  {s: 'survey-act/s27', c: 'survey-and-boundary-marks'},
+  {s: 'survey-act/s28', c: 'survey-and-boundary-marks'}
+] AS row
+MATCH (s:Provision {id: row.s}), (c:LegalConcept {id: row.c})
+MERGE (s)-[:DEFINES]->(c);
+
+// --- REFERENCES within the Act ---------------------------------------------
+UNWIND [
+  {from: 3,  to: 2},                    // "not provided for in section 2"
+  {from: 13, to: 12},                   // "an inquiry under section 12"
+  {from: 19, to: 2},  {from: 19, to: 3},  // "authorised under section 2 or 3"
+  {from: 20, to: 2},                    // "fixed under section 2(1)"
+  {from: 23, to: 22}, {from: 23, to: 29}, // "in accordance with section 22 or 29"
+  {from: 27, to: 26}                    // "the person bound under section 26"
+] AS row
+MATCH (a:Provision {id: 'survey-act/s' + row.from}), (b:Provision {id: 'survey-act/s' + row.to})
+MERGE (a)-[:REFERENCES]->(b);
+
+// ===========================================================================
+// CONDOMINIUM PROPERTY ACT (Chapter 234)
+// "Minister" means the Minister assigned the functions by the President (s.1), so the Minister's
+// powers are not linked to a Minister node. "court" includes Land Act tribunals (s.1), so court
+// powers are not linked to one Institution either.
+// ===========================================================================
+
+// --- ESTABLISHES -----------------------------------------------------------
+UNWIND [
+  {s: 'condominium-property-act/s19', i: 'condominium-corporation'},       // "there shall ... be constituted ... a corporation"
+  {s: 'condominium-property-act/s25', i: 'condominium-management-board'},  // "There shall be, in respect of every corporation, a Management Board"
+  {s: 'condominium-property-act/s28', i: 'managing-agent'}                 // "The Board shall ... appoint a managing agent"
+] AS row
+MATCH (s:Provision {id: row.s}), (i:Institution {id: row.i})
+MERGE (s)-[:ESTABLISHES]->(i);
+
+// --- EMPOWERS --------------------------------------------------------------
+UNWIND [
+  {s: 'condominium-property-act/s2',  i: 'registrar-of-titles',          power: 'Register condominium plans dividing a building into units'},
+  {s: 'condominium-property-act/s3',  i: 'registrar-of-titles',          power: 'Open a separate register and issue a certificate of title for each unit'},
+  {s: 'condominium-property-act/s9',  i: 'registrar-of-titles',          power: 'Refuse to register a condominium plan that does not meet the requirements'},
+  {s: 'condominium-property-act/s48', i: 'registrar-of-titles',          power: 'Note termination of condominium status and re-open the parcel register'},
+  {s: 'condominium-property-act/s20', i: 'condominium-corporation',      power: 'Manage, repair and insure the common property and levy contributions from owners'},
+  {s: 'condominium-property-act/s21', i: 'condominium-corporation',      power: 'Transfer, lease or grant easements over common property by unanimous resolution'},
+  {s: 'condominium-property-act/s29', i: 'condominium-corporation',      power: 'Make rules for managing the units and property, including fines for breach'},
+  {s: 'condominium-property-act/s32', i: 'condominium-corporation',      power: 'Recover unpaid contributions and register a charge against the unit'},
+  {s: 'condominium-property-act/s20', i: 'condominium-management-board', power: 'Exercise the corporation\'s functions and hear complaints from members'},   // 20(5), 20(6)
+  {s: 'condominium-property-act/s27', i: 'condominium-management-board', power: 'Convene the annual general meeting of owners'},
+  {s: 'condominium-property-act/s28', i: 'condominium-management-board', power: 'Appoint the managing agent'},
+  {s: 'condominium-property-act/s31', i: 'managing-agent',               power: 'Refer owners or tenants who habitually break the rules to court'},
+  {s: 'condominium-property-act/s35', i: 'managing-agent',               power: 'Give owners, tenants and chargees information about the corporation'}
+] AS row
+MATCH (s:Provision {id: row.s}), (i:Institution {id: row.i})
+MERGE (s)-[r:EMPOWERS]->(i)
+SET r.power = row.power;
+
+// --- ACCOUNTABLE_TO --------------------------------------------------------
+UNWIND [
+  {from: 'condominium-management-board', to: 'condominium-corporation',      source: 'condominium-property-act/s20'},  // 20(5) "subject to any restriction imposed or direction given at a general meeting"
+  {from: 'managing-agent',               to: 'condominium-management-board', source: 'condominium-property-act/s35'}   // 35(3) complaints about the agent "refer the matter to the Board"
+] AS row
+MATCH (a:Institution {id: row.from}), (b:Institution {id: row.to})
+MERGE (a)-[r:ACCOUNTABLE_TO]->(b)
+SET r.source = row.source;
+
+// --- RECOGNISES — s.1 "owner": registered owner of a freehold, mailo or leasehold estate in a unit
+UNWIND ['freehold', 'mailo', 'leasehold'] AS tid
+MATCH (s:Provision {id: 'condominium-property-act/s1'}), (t:TenureType {id: tid})
+MERGE (s)-[:RECOGNISES]->(t);
+
+// --- DEFINES ---------------------------------------------------------------
+UNWIND [
+  {s: 1,  c: 'condominium'},
+  {s: 2,  c: 'condominium-plan'}, {s: 9,  c: 'condominium-plan'}, {s: 10, c: 'condominium-plan'},
+  {s: 1,  c: 'condominium-unit'}, {s: 3,  c: 'condominium-unit'}, {s: 4,  c: 'condominium-unit'},
+  {s: 1,  c: 'common-property'},  {s: 6,  c: 'common-property'},  {s: 21, c: 'common-property'},
+  {s: 1,  c: 'unit-factor'},      {s: 6,  c: 'unit-factor'},      {s: 23, c: 'unit-factor'},
+  {s: 1,  c: 'tenancy-in-common'}, {s: 6, c: 'tenancy-in-common'},
+  {s: 14, c: 'condominium-easements'}, {s: 15, c: 'condominium-easements'},
+  {s: 16, c: 'condominium-easements'}, {s: 17, c: 'condominium-easements'},
+  {s: 40, c: 'sale-of-units-by-developer'}, {s: 41, c: 'sale-of-units-by-developer'},
+  {s: 47, c: 'termination-of-condominium-status'}, {s: 48, c: 'termination-of-condominium-status'}
+] AS row
+MATCH (s:Provision {id: 'condominium-property-act/s' + row.s}), (c:LegalConcept {id: row.c})
+MERGE (s)-[:DEFINES]->(c);
+
+// --- REFERENCES within the Act ---------------------------------------------
+UNWIND [
+  {from: 1,  to: 3},  {from: 1,  to: 19}, {from: 1,  to: 25}, {from: 1,  to: 27},  // definitions citing sections
+  {from: 1,  to: 28}, {from: 1,  to: 29}, {from: 1,  to: 55},
+  {from: 5,  to: 3},  {from: 6,  to: 3},  {from: 8,  to: 3},                        // "under section 3"
+  {from: 9,  to: 4},  {from: 9,  to: 10}, {from: 9,  to: 51},                       // 9(1)(h), 9(1)(j), 9(2)
+  {from: 22, to: 3},  {from: 23, to: 5},  {from: 28, to: 55}, {from: 30, to: 29},
+  {from: 32, to: 20}, {from: 32, to: 37}, {from: 34, to: 20}, {from: 37, to: 21},
+  {from: 43, to: 21}, {from: 46, to: 47}, {from: 46, to: 49}, {from: 47, to: 24},
+  {from: 48, to: 3},  {from: 48, to: 47},
+  {from: 53, to: 36}, {from: 53, to: 40}, {from: 53, to: 41},                       // offences for breach of ss.36, 40(4), 41(1)
+  {from: 55, to: 29}
+] AS row
+MATCH (a:Provision {id: 'condominium-property-act/s' + row.from}), (b:Provision {id: 'condominium-property-act/s' + row.to})
+MERGE (a)-[:REFERENCES]->(b);
+
+// --- REFERENCES to other laws (whole Act; no section number given) ---------
+UNWIND [
+  {from: 'condominium-property-act/s1', to: 'registration-of-titles-act'},  // "register" and "Registrar" defined by the RTA
+  {from: 'condominium-property-act/s1', to: 'land-act'},                    // "court" includes tribunals established under the Land Act
+  {from: 'condominium-property-act/s4', to: 'registration-of-titles-act'}   // "Application of Registration of Titles Act"
+] AS row
+MATCH (a:Provision {id: row.from}), (b:Legislation {id: row.to})
+MERGE (a)-[:REFERENCES]->(b);
+
+// ===========================================================================
+// PHYSICAL PLANNING ACT, 2010 (Chapter 142)
+// ===========================================================================
+
+// --- ESTABLISHES -----------------------------------------------------------
+UNWIND [
+  {s: 'physical-planning-act/s4',  i: 'national-physical-planning-board'},      // "There is established the National Physical Planning Board"
+  {s: 'physical-planning-act/s8',  i: 'nppb-executive-director'},               // "a Secretariat which shall be headed by an Executive Director"
+  {s: 'physical-planning-act/s10', i: 'district-physical-planning-committee'},  // "Each district council shall establish"
+  {s: 'physical-planning-act/s12', i: 'urban-physical-planning-committee'},     // "Each urban authority shall establish"
+  {s: 'physical-planning-act/s14', i: 'subcounty-physical-planning-committee'}  // "Each subcounty council shall establish"
+] AS row
+MATCH (s:Provision {id: row.s}), (i:Institution {id: row.i})
+MERGE (s)-[:ESTABLISHES]->(i);
+
+// --- EMPOWERS --------------------------------------------------------------
+UNWIND [
+  {s: 'physical-planning-act/s4',  i: 'minister-responsible-for-physical-planning', power: 'Appoint the members and chairperson of the National Physical Planning Board'},
+  {s: 'physical-planning-act/s26', i: 'minister-responsible-for-physical-planning', power: 'Declare special planning areas and suspend development there for up to two years'},
+  {s: 'physical-planning-act/s55', i: 'minister-responsible-for-physical-planning', power: 'Issue yearly certificates of compliance to local governments; may recommend funding be withheld'},
+  {s: 'physical-planning-act/s58', i: 'minister-responsible-for-physical-planning', power: 'Give policy directives to ensure compliance with the Act'},
+  {s: 'physical-planning-act/s68', i: 'minister-responsible-for-physical-planning', power: 'Make regulations under the Act'},
+  {s: 'physical-planning-act/s6',  i: 'national-physical-planning-board',           power: 'Prepare national and regional plans, approve district and urban plans, hear appeals and supervise all physical planning committees'},
+  {s: 'physical-planning-act/s7',  i: 'national-physical-planning-board',           power: 'Issue guidelines to committees and order demolition of buildings put up in breach of the Act'},
+  {s: 'physical-planning-act/s21', i: 'national-physical-planning-board',           power: 'Prepare the national and regional physical development plans'},
+  {s: 'physical-planning-act/s30', i: 'national-physical-planning-board',           power: 'Approve district, urban and subcounty physical development plans'},
+  {s: 'physical-planning-act/s56', i: 'national-physical-planning-board',           power: 'Hear appeals from district and urban physical planning committees'},
+  {s: 'physical-planning-act/s64', i: 'national-physical-planning-board',           power: 'Prohibit demolition or alteration of buildings of special architectural value or historic interest'},
+  {s: 'physical-planning-act/s9',  i: 'nppb-executive-director',                    power: 'Run the Board\'s day-to-day operations and implement its decisions'},
+  {s: 'physical-planning-act/s11', i: 'district-physical-planning-committee',       power: 'Prepare the district plan, approve certain development applications, supervise lower committees and hear appeals'},
+  {s: 'physical-planning-act/s56', i: 'district-physical-planning-committee',       power: 'Hear appeals from subcounty physical planning committees'},
+  {s: 'physical-planning-act/s13', i: 'urban-physical-planning-committee',          power: 'Prepare urban plans, determine certain development applications and hear appeals against the urban physical planner'},
+  {s: 'physical-planning-act/s15', i: 'subcounty-physical-planning-committee',      power: 'Prepare subcounty plans and implement structure, detailed and area action plans'},
+  {s: 'physical-planning-act/s33', i: 'subcounty-physical-planning-committee',      power: 'Approve private physical development plans prepared by land owners'},
+  {s: 'physical-planning-act/s34', i: 'subcounty-physical-planning-committee',      power: 'Prohibit or control the use, development, subdivision and consolidation of land'},
+  {s: 'physical-planning-act/s38', i: 'subcounty-physical-planning-committee',      power: 'Consider and recommend applications to subdivide or consolidate land'},
+  {s: 'physical-planning-act/s52', i: 'subcounty-physical-planning-committee',      power: 'Serve enforcement notices on owners, occupiers or developers'},
+  {s: 'physical-planning-act/s63', i: 'district-physical-planner',                  power: 'Authorise entry onto land or premises after forty-eight hours\' notice'},
+  {s: 'physical-planning-act/s56', i: 'high-court',                                 power: 'Hear appeals from decisions of the National Physical Planning Board'}
+] AS row
+MATCH (s:Provision {id: row.s}), (i:Institution {id: row.i})
+MERGE (s)-[r:EMPOWERS]->(i)
+SET r.power = row.power;
+
+// --- ACCOUNTABLE_TO --------------------------------------------------------
+UNWIND [
+  {from: 'nppb-executive-director',               to: 'national-physical-planning-board',           source: 'physical-planning-act/s9'},   // 9(3) "answerable to the Board"
+  {from: 'district-physical-planning-committee',  to: 'national-physical-planning-board',           source: 'physical-planning-act/s6'},   // 6(1)(n) "general supervisory powers over all physical planning committees"
+  {from: 'urban-physical-planning-committee',     to: 'national-physical-planning-board',           source: 'physical-planning-act/s6'},
+  {from: 'subcounty-physical-planning-committee', to: 'national-physical-planning-board',           source: 'physical-planning-act/s6'},
+  {from: 'subcounty-physical-planning-committee', to: 'district-physical-planning-committee',       source: 'physical-planning-act/s11'},  // 11(g) "supervisory powers over all lower physical planning committees"
+  {from: 'national-physical-planning-board',      to: 'minister-responsible-for-physical-planning', source: 'physical-planning-act/s49'}   // annual report to the Minister (s.49); estimates approved by the Minister (s.45)
+] AS row
+MATCH (a:Institution {id: row.from}), (b:Institution {id: row.to})
+MERGE (a)-[r:ACCOUNTABLE_TO]->(b)
+SET r.source = row.source;
+
+// --- APPEALS_TO ------------------------------------------------------------
+UNWIND [
+  {from: 'subcounty-physical-planning-committee', to: 'district-physical-planning-committee', source: 'physical-planning-act/s56'},  // 56(1), within sixty days
+  {from: 'district-physical-planning-committee',  to: 'national-physical-planning-board',     source: 'physical-planning-act/s56'},  // 56(2), within thirty days
+  {from: 'urban-physical-planning-committee',     to: 'national-physical-planning-board',     source: 'physical-planning-act/s56'},  // 56(2)
+  {from: 'national-physical-planning-board',      to: 'high-court',                           source: 'physical-planning-act/s56'},  // 56(3), within thirty days
+  {from: 'district-physical-planner',             to: 'district-physical-planning-committee', source: 'physical-planning-act/s11'},  // 11(e) appeals against decisions of the district physical planner
+  {from: 'urban-physical-planner',                to: 'urban-physical-planning-committee',    source: 'physical-planning-act/s13'}   // 13(e) appeals against decisions of the urban physical planner
+] AS row
+MATCH (a:Institution {id: row.from}), (b:Institution {id: row.to})
+MERGE (a)-[r:APPEALS_TO]->(b)
+SET r.source = row.source;
+
+// --- RECOGNISES — s.1 "owner": land held under leasehold, mailo, freehold or customary tenure
+MATCH (s:Provision {id: 'physical-planning-act/s1'}), (t:TenureType)
+WHERE t.id IN ['customary', 'freehold', 'mailo', 'leasehold']
+MERGE (s)-[:RECOGNISES]->(t);
+
+// --- DEFINES ---------------------------------------------------------------
+UNWIND [
+  {s: 3,  c: 'physical-development-plan'}, {s: 20, c: 'physical-development-plan'}, {s: 24, c: 'physical-development-plan'},
+  {s: 1,  c: 'development-permission'},    {s: 35, c: 'development-permission'},
+  {s: 36, c: 'development-permission'},    {s: 40, c: 'development-permission'},
+  {s: 38, c: 'subdivision-and-consolidation'}, {s: 59, c: 'subdivision-and-consolidation'},
+  {s: 1,  c: 'enforcement-notice'}, {s: 52, c: 'enforcement-notice'}, {s: 53, c: 'enforcement-notice'},
+  {s: 1,  c: 'special-planning-area'}, {s: 26, c: 'special-planning-area'}
+] AS row
+MATCH (s:Provision {id: 'physical-planning-act/s' + row.s}), (c:LegalConcept {id: row.c})
+MERGE (s)-[:DEFINES]->(c);
+
+// --- REFERENCES within the Act ---------------------------------------------
+UNWIND [
+  {from: 1,  to: 4},  {from: 1,  to: 10}, {from: 1,  to: 26},                       // definitions citing sections
+  {from: 1,  to: 35}, {from: 1,  to: 36}, {from: 1,  to: 52},
+  {from: 23, to: 22}, {from: 25, to: 24},
+  {from: 26, to: 21}, {from: 26, to: 22}, {from: 26, to: 23}, {from: 26, to: 24},  // 26(3) "in accordance with sections 21, 22, 23 and 24"
+  {from: 30, to: 29},
+  {from: 33, to: 28}, {from: 33, to: 29}, {from: 33, to: 30}, {from: 33, to: 31}, {from: 33, to: 32},
+  {from: 38, to: 40}, {from: 40, to: 36}, {from: 53, to: 56}, {from: 61, to: 60},
+  {from: 66, to: 52}, {from: 66, to: 62}
+] AS row
+MATCH (a:Provision {id: 'physical-planning-act/s' + row.from}), (b:Provision {id: 'physical-planning-act/s' + row.to})
+MERGE (a)-[:REFERENCES]->(b);
+
+// --- REFERENCES to the Constitution -----------------------------------------
+// s.2(1) "in accordance with Article 39 of the Constitution"; Article 39 is outside the graph's
+// constitutional scope (Chapter 15 and Article 26), so the link is to the whole Constitution.
+MATCH (a:Provision {id: 'physical-planning-act/s2'}), (b:Legislation {id: 'constitution-1995'})
+MERGE (a)-[:REFERENCES]->(b);

@@ -5,6 +5,9 @@
 //   Constitution of the Republic of Uganda    — FRBR URI /akn/ug/act/statute/1995/constitution/eng@2023-12-31
 //   Registration of Titles Act (Chapter 240)  — FRBR URI /akn/ug/act/ord/1922/22/eng@2023-12-31
 //   Mortgage Act (Chapter 239)                — FRBR URI /akn/ug/act/2009/8/eng@2023-12-31
+//   Condominium Property Act (Chapter 234)    — FRBR URI /akn/ug/act/2001/4/eng@2023-12-31
+//   Survey Act (Chapter 241)                  — FRBR URI /akn/ug/act/ord/1939/12/eng@2023-12-31
+//   Physical Planning Act, 2010 (Chapter 142) — FRBR URI /akn/ug/act/2010/8/eng@2023-12-31
 
 // ---------------------------------------------------------------------------
 // Constitution — facts from page 1 and the opening notes.
@@ -123,3 +126,77 @@ SET q.title            = 'Land Acquisition Act',
 MATCH (a:Legislation {id: 'law-revision-misc-amendments-act-2023'}), (q:Legislation {id: 'land-acquisition-act'})
 MERGE (a)-[x:AMENDS]->(q)
 SET x.effectiveDate = date('2023-07-28');
+
+// ---------------------------------------------------------------------------
+// Condominium Property Act — facts from page 1 and the heading of the Act (page 4).
+// "[Act 4/2001]": enacted after the 2000 revision, so there is no former chapter; no amendments listed.
+// ---------------------------------------------------------------------------
+MERGE (c:Legislation {id: 'condominium-property-act'})
+SET c.title            = 'Condominium Property Act',
+    c.type             = 'Act',
+    c.actNumber        = 'Act 4 of 2001',
+    c.yearEnacted      = 2001,
+    c.commencementDate = date('2001-02-23'),
+    c.chapter          = 'Cap. 234',
+    c.chapterEdition   = '2023 Revised Edition',
+    // "ofthose" in the PDF text layer is a missing space, written here as "of those"
+    c.longTitle        = 'An Act to provide for the division of buildings into units and common property; to provide for individual ownership of those units by issuance of certificates of title in relation to the units; to provide for ownership of common property by proprietors of units as tenants in common; to provide for the use and management of the units and common property and for related matters.',
+    c.status           = 'InForce',
+    c.sourceUrl        = 'https://ulii.org/en/akn/ug/act/2001/4/eng@2023-12-31',
+    c.sourceVersion    = '2023-12-31';
+
+// ---------------------------------------------------------------------------
+// Survey Act — facts from page 1 and the heading of the Act (page 4).
+// The heading gives no Act number; "Ordinance 12 of 1939" is read from the FRBR URI (ord/1939/12),
+// the same way as the Registration of Titles Act.
+// ---------------------------------------------------------------------------
+MERGE (v:Legislation {id: 'survey-act'})
+SET v.title            = 'Survey Act',
+    v.type             = 'Act',
+    v.actNumber        = 'Ordinance 12 of 1939',
+    v.yearEnacted      = 1939,
+    v.commencementDate = date('1939-05-31'),
+    v.chapter          = 'Cap. 241',
+    v.chapterEdition   = '2023 Revised Edition',
+    v.formerChapter    = 'Cap. 232 (2000 Revised Edition)',
+    v.longTitle        = 'An Act to provide for and regulate the survey of lands.',
+    v.status           = 'InForce',
+    v.sourceUrl        = 'https://ulii.org/en/akn/ug/act/ord/1939/12/eng@2023-12-31',
+    v.sourceVersion    = '2023-12-31';
+
+// "[Amended by Law Revision (Miscellaneous Amendments) Act, 2023 (Act 17 of 2023) on 28 July 2023]"
+MATCH (a:Legislation {id: 'law-revision-misc-amendments-act-2023'}), (v:Legislation {id: 'survey-act'})
+MERGE (a)-[x:AMENDS]->(v)
+SET x.effectiveDate = date('2023-07-28');
+
+// ---------------------------------------------------------------------------
+// Physical Planning Act, 2010 — facts from page 1 and the heading of the Act (page 5).
+// The heading says "the version of this document as it was at 31 December 2023 to 15 August 2024".
+// Page 1 notes outstanding amendments (Act 29 of 2024); they are after 31 December 2023, so not included.
+// ---------------------------------------------------------------------------
+MERGE (pp:Legislation {id: 'physical-planning-act'})
+SET pp.title            = 'Physical Planning Act, 2010',
+    pp.type             = 'Act',
+    pp.actNumber        = 'Act 8 of 2010',
+    pp.yearEnacted      = 2010,
+    pp.commencementDate = date('2011-04-29'),   // "Commenced on 29 April 2011 by Physical Planning Act (Commencement) Instrument, 2011"
+    pp.chapter          = 'Cap. 142',
+    pp.chapterEdition   = '2023 Revised Edition',
+    pp.longTitle        = 'An Act to provide for the establishment of the National Physical Planning Board; to provide for the composition, functions and procedure of the Board; to provide for the establishment of district and urban physical planning committees; to provide for the making and approval of physical development plans and for applications for development permission and for related matters.',
+    pp.status           = 'InForce',
+    pp.sourceUrl        = 'https://ulii.org/en/akn/ug/act/2010/8/eng@2023-12-31',
+    pp.sourceVersion    = '2023-12-31';
+
+// Amending Act — from the amendment note at the start of the Physical Planning Act.
+// "[Amended by Physical Planning (Amendment) Act, 2020 (Act 2 of 2020) on 10 January 2020]"
+MERGE (a:Legislation {id: 'physical-planning-amendment-act-2020'})
+SET a.title         = 'Physical Planning (Amendment) Act, 2020',
+    a.type          = 'AmendmentAct',
+    a.actNumber     = 'Act 2 of 2020',
+    a.yearEnacted   = 2020,
+    a.sourceUrl     = 'https://ulii.org/en/akn/ug/act/2010/8/eng@2023-12-31',
+    a.sourceVersion = '2023-12-31'
+WITH a
+MATCH (pp:Legislation {id: 'physical-planning-act'})
+MERGE (a)-[x:AMENDS]->(pp)
+SET x.effectiveDate = date('2020-01-10');

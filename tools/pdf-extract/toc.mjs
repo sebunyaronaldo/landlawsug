@@ -44,7 +44,8 @@ for (const e of entries) {
     part = m[1];
     sub = null;
     parts.push({ num: part, order: parts.length + 1, title: m[2] });
-  } else if ((m = e.match(/^(\d+[A-Z]?)\. (.+)$/))) {
+  } else if ((m = e.match(/^(\d+[A-Z]?)\s*\.?\s+(.+)$/))) {
+    // "12. Title", plus contents-page variants "1 Title" and "2 . Title" (Condominium Property Act)
     sections.push({ n: m[1], part, sub, title: m[2] });
   } else if (/^Schedule/.test(e)) {
     // schedules are not modelled
